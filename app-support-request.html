@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehsas app – Talk to someone</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F5E73}a:hover{color:#0B4A5B}
+</style>
+<style>
+html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#screen-root{width:1280px;height:800px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45);border-radius:18px;overflow:hidden}
+.demo-home{position:fixed;right:12px;bottom:12px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(23,38,46,.72);padding:9px 14px;border-radius:999px;text-decoration:none;opacity:.55;transition:opacity .15s}
+.demo-home:hover,.demo-home:focus{opacity:1;color:#fff}
+</style>
+</head>
+<body>
+<template id="screen-template">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F4F7F7; font-family: Nunito, system-ui, sans-serif; color: #17262E; display: flex; align-items: center; justify-content: center; padding: 40px">
+<div style="width: 820px; background: #FFFFFF; border: 1px solid #DDE5E8; border-radius: 36px; padding: 48px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<div style="width: 88px; height: 88px; border-radius: 26px; background: #FDEBDC; display: flex; align-items: center; justify-content: center">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8A3D0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: 46px; font-weight: 900; line-height: 1.1">Would you like to talk to someone, Sara?</h1>
+<p style="margin: 0; font-size: 22px; color: #4F616B; font-weight: 600; line-height: 1.45">We’ll send a private message to the school counsellor. They will find a quiet time to talk with you. You don’t have to say why.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 18px; font-weight: 800">When would you like to talk? (optional)</span>
+<div role="radiogroup" aria-label="When would you like to talk" style="display: flex; gap: 12px">
+<template data-for="{{whens}}" data-as="w">
+<button type="button" role="radio" aria-checked="{{w.checked}}" onClick="{{w.pick}}" style="height: 60px; padding: 0 26px; border-radius: 999px; border: 2px solid {{w.border}}; background: {{w.bg}}; font: inherit; font-size: 20px; font-weight: 800; color: #17262E; cursor: pointer">{{w.label}}</button>
+</template>
+</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; background: #F4F7F7; border-radius: 18px; padding: 16px 20px; font-size: 17px; color: #33454E; font-weight: 600; line-height: 1.45">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#33454E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+If you feel unsafe or need help right now, please tell your teacher or another adult straight away.
+</div>
+<div style="display: flex; gap: 16px; justify-content: flex-end; align-items: center">
+<a href="app-emotion.html" style="font-size: 22px; font-weight: 800; padding: 18px 24px; text-decoration: none">Go back</a>
+<a href="app-support-sent.html" style="height: 76px; padding: 0 48px; border-radius: 999px; background: #0F5E73; color: #FFFFFF; text-decoration: none; font-size: 24px; font-weight: 900; display: flex; align-items: center">Yes, send my request</a>
+</div>
+</div>
+</div>
+</template>
+<div id="stage"><div id="screen-root"></div></div>
+<a class="demo-home" href="index.html">Demo menu</a>
+<script src="assets/runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { when: null }; }
+renderVals() {
+const whens = ['Today', 'Tomorrow', 'Any time this week'].map((l) => { const on = this.state.when === l; return { label: l, checked: on ? 'true' : 'false', border: on ? '#0F5E73' : '#DDE5E8', bg: on ? '#E3F0F2' : '#FFFFFF', pick: () => this.setState({ when: on ? null : l }) }; });
+return { whens };
+}
+}
+window.mountPrototype(Component);
+})();
+(function(){var r=document.getElementById('screen-root');function fit(){var s=Math.min((innerWidth-24)/1280,(innerHeight-24)/800);r.style.transform='scale('+s+')';}addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

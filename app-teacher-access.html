@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehsas app – Teacher access</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F5E73}a:hover{color:#0B4A5B}
+</style>
+<style>
+html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#screen-root{width:1280px;height:800px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45);border-radius:18px;overflow:hidden}
+.demo-home{position:fixed;right:12px;bottom:12px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(23,38,46,.72);padding:9px 14px;border-radius:999px;text-decoration:none;opacity:.55;transition:opacity .15s}
+.demo-home:hover,.demo-home:focus{opacity:1;color:#fff}
+</style>
+</head>
+<body>
+<template id="screen-template">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #17262E; font-family: Nunito, system-ui, sans-serif; color: #17262E; display: flex; align-items: center; justify-content: center; padding: 40px">
+<template data-if="{{locked}}">
+<div style="width: 520px; background: #FFFFFF; border-radius: 32px; padding: 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="width: 72px; height: 72px; border-radius: 20px; background: #E3F0F2; display: flex; align-items: center; justify-content: center">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0F5E73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+</div>
+<div>
+<h1 style="margin: 0; font-size: 34px; font-weight: 900">Teacher access</h1>
+<p style="margin: 6px 0 0; font-size: 18px; color: #4F616B; font-weight: 600">Students can’t open this. Enter your teacher PIN to change the class or settings.</p>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 800">Teacher PIN
+<input type="password" value="{{pin}}" onChange="{{onPin}}" inputmode="numeric" placeholder="••••••" style="height: 60px; border-radius: 16px; border: 2px solid #DDE5E8; padding: 0 18px; font: inherit; font-size: 24px; letter-spacing: 6px">
+</label>
+<button type="button" onClick="{{unlock}}" style="height: 64px; border-radius: 999px; border: 0; background: #0F5E73; color: #FFFFFF; font: inherit; font-size: 22px; font-weight: 900; cursor: pointer">Unlock</button>
+<a href="app-welcome.html" style="align-self: center; font-size: 18px; font-weight: 800">Cancel</a>
+</div>
+</template>
+<template data-if="{{unlocked}}">
+<div style="width: 1200px; height: 720px; background: #F4F7F7; border-radius: 32px; padding: 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; align-items: center; gap: 16px">
+<div style="flex: 1">
+<h1 style="margin: 0; font-size: 34px; font-weight: 900">Classroom setup</h1>
+<p style="margin: 0; font-size: 18px; color: #4F616B; font-weight: 600">Signed in as Ms. Hina Raza · this tablet</p>
+</div>
+<a href="app-welcome.html" style="height: 56px; padding: 0 22px; border-radius: 16px; border: 2px solid #DDE5E8; background: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 800; display: flex; align-items: center">Lock &amp; exit</a>
+</header>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<section style="background: #FFFFFF; border: 1px solid #DDE5E8; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 4px; font-size: 22px; font-weight: 900">Active class for this lesson</h2>
+<template data-for="{{classes}}" data-as="c">
+<button type="button" role="radio" aria-checked="{{c.checked}}" onClick="{{c.pick}}" style="display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 18px; border-radius: 16px; border: 2px solid {{c.border}}; background: {{c.bg}}; font: inherit; cursor: pointer; color: #17262E">
+<span style="width: 24px; height: 24px; flex: none; border-radius: 50%; border: 3px solid #0F5E73; box-sizing: border-box; background: {{c.dot}}"></span>
+<span style="flex: 1"><span style="display: block; font-size: 20px; font-weight: 800">{{c.name}}</span><span style="font-size: 15px; color: #4F616B; font-weight: 600">{{c.meta}}</span></span>
+</button>
+</template>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #DDE5E8; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 8px; font-size: 22px; font-weight: 900">Check-in settings</h2>
+<template data-for="{{toggles}}" data-as="t">
+<div style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #EEF2F3">
+<div style="flex: 1"><div style="font-size: 19px; font-weight: 800">{{t.label}}</div><div style="font-size: 15px; color: #4F616B; font-weight: 600">{{t.help}}</div></div>
+<button type="button" role="switch" aria-checked="{{t.checked}}" aria-label="{{t.label}}" onClick="{{t.flip}}" style="width: 64px; height: 36px; flex: none; border-radius: 999px; border: 0; background: {{t.track}}; position: relative; cursor: pointer"><span style="position: absolute; top: 4px; left: {{t.knob}}; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF"></span></button>
+</div>
+</template>
+</section>
+</div>
+<a href="app-welcome.html" style="align-self: flex-end; height: 68px; padding: 0 48px; border-radius: 999px; background: #0F5E73; color: #FFFFFF; text-decoration: none; font-size: 22px; font-weight: 900; display: flex; align-items: center">Start check-in for {{activeName}}</a>
+</div>
+</template>
+</div>
+</template>
+<div id="stage"><div id="screen-root"></div></div>
+<a class="demo-home" href="index.html">Demo menu</a>
+<script src="assets/runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { unlocked: false, pin: '', active: 0, t: [true, false, true] }; }
+renderVals() {
+const list = [['Grade 8 – Blue','Science · Period 3 · 24 students'],['Grade 8 – Green','Science · Period 4 · 22 students'],['Grade 7 – Red','Science · Period 1 · 26 students'],['Grade 9 – Yellow','Physics · Period 6 · 24 students']];
+const classes = list.map((c, i) => { const on = this.state.active === i; return { name: c[0], meta: c[1], checked: on ? 'true' : 'false', border: on ? '#0F5E73' : '#DDE5E8', bg: on ? '#E3F0F2' : '#FFFFFF', dot: on ? '#0F5E73' : '#FFFFFF', pick: () => this.setState({ active: i }) }; });
+const defs = [['Ask students for their PIN','Stops someone checking in as another student'],['Students can see “My activity”','Shows each student their own recent check-ins'],['Return to class list after saving','Goes back after 5 seconds for the next student']];
+const toggles = defs.map((d, i) => { const on = this.state.t[i]; return { label: d[0], help: d[1], checked: on ? 'true' : 'false', track: on ? '#0F5E73' : '#B7C4C9', knob: on ? '32px' : '4px', flip: () => { const t = this.state.t.slice(); t[i] = !t[i]; this.setState({ t }); } }; });
+return { locked: !this.state.unlocked, unlocked: this.state.unlocked, pin: this.state.pin, onPin: (e) => this.setState({ pin: e.target.value }), unlock: () => this.setState({ unlocked: true }), classes, toggles, activeName: list[this.state.active][0] };
+}
+}
+window.mountPrototype(Component);
+})();
+(function(){var r=document.getElementById('screen-root');function fit(){var s=Math.min((innerWidth-24)/1280,(innerHeight-24)/800);r.style.transform='scale('+s+')';}addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

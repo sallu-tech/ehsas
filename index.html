@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehsas – Clickable prototype</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito:wght@700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;background:#F4F7F7;font-family:Inter,system-ui,sans-serif;color:#17262E;display:flex;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box}
+main{width:100%;max-width:920px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand span{font-family:Nunito,sans-serif;font-size:40px;font-weight:900;color:#0F5E73}
+h1{margin:0;font-family:Nunito,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.15}
+p{margin:0;color:#4F616B;font-size:17px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+a.card{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:22px;background:#fff;border:1px solid #DDE5E8;text-decoration:none;color:#17262E;transition:transform .15s,box-shadow .15s}
+a.card:hover,a.card:focus{transform:translateY(-2px);box-shadow:0 14px 30px rgba(23,38,46,.08)}
+a.card.primary{background:#0F5E73;border-color:#0F5E73;color:#fff}
+a.card.primary p{color:#D7EBEF}
+.card h2{margin:0;font-family:Nunito,sans-serif;font-size:26px;font-weight:900}
+.go{margin-top:auto;font-weight:700}
+.note{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><img src="assets/icon.svg" width="52" height="52" alt=""><span>Ehsas</span></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<h1>Clickable prototype</h1>
+<p>Students share how they feel when they arrive and when they leave. Teachers see each student’s answers and the mood of the class.</p>
+</div>
+<div class="grid">
+<a class="card primary" href="app-welcome.html"><h2>Student app</h2><p>Classroom tablet: find your name, enter your PIN, pick a feeling, or ask to talk to someone.</p><span class="go">Open the tablet app →</span></a>
+<a class="card" href="web-welcome.html"><h2>Teacher dashboard</h2><p>Sign in, set up classes, see who checked in, view a student’s history and the weekly report.</p><span class="go" style="color:#0F5E73">Open the dashboard →</span></a>
+</div>
+<p class="note">All names and numbers are fictional demo data. Use the “Demo menu” button in the corner of any screen to come back here.</p>
+</main>
+</body>
+</html>

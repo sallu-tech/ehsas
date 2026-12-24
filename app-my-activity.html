@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehsas app – My activity</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F5E73}a:hover{color:#0B4A5B}
+</style>
+<style>
+html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#screen-root{width:1280px;height:800px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45);border-radius:18px;overflow:hidden}
+.demo-home{position:fixed;right:12px;bottom:12px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(23,38,46,.72);padding:9px 14px;border-radius:999px;text-decoration:none;opacity:.55;transition:opacity .15s}
+.demo-home:hover,.demo-home:focus{opacity:1;color:#fff}
+</style>
+</head>
+<body>
+<template id="screen-template">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F4F7F7; font-family: Nunito, system-ui, sans-serif; color: #17262E; display: flex; flex-direction: column; padding: 28px 40px 32px; gap: 24px">
+<header style="display: flex; align-items: center; gap: 20px">
+<a href="app-home.html" aria-label="Back" style="width: 56px; height: 56px; flex: none; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE5E8; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17262E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+</a>
+<div style="flex: 1">
+<h1 style="margin: 0; font-size: 36px; font-weight: 900">My recent check-ins</h1>
+<p style="margin: 0; font-size: 18px; color: #4F616B; font-weight: 600">Sara Malik · Grade 8 – Blue · last 5 school days</p>
+</div>
+<a href="app-student-list.html" style="height: 56px; padding: 0 24px; border-radius: 16px; background: #0F5E73; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 800; display: flex; align-items: center">I’m done</a>
+</header>
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; padding: 0 28px; font-size: 16px; font-weight: 800; color: #4F616B; letter-spacing: .5px">
+<span>DAY</span><span>CHECK-IN</span><span>CHECK-OUT</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<template data-for="{{rows}}" data-as="r">
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; align-items: center; background: #FFFFFF; border: 1px solid #DDE5E8; border-radius: 20px; padding: 14px 28px; height: 88px; box-sizing: border-box">
+<div><div style="font-size: 22px; font-weight: 800">{{r.day}}</div><div style="font-size: 16px; color: #4F616B; font-weight: 600">{{r.lesson}}</div></div>
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="{{r.b.fill}}" stroke="{{r.b.ink}}" stroke-width="2"/><path d="{{r.b.eyes}}" stroke="{{r.b.ink}}" stroke-width="{{r.b.eyeW}}" stroke-linecap="round" fill="none"/><path d="{{r.b.lines}}" stroke="{{r.b.ink}}" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+<span style="font-size: 21px; font-weight: 800">{{r.b.label}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="{{r.a.fill}}" stroke="{{r.a.ink}}" stroke-width="2"/><path d="{{r.a.eyes}}" stroke="{{r.a.ink}}" stroke-width="{{r.a.eyeW}}" stroke-linecap="round" fill="none"/><path d="{{r.a.lines}}" stroke="{{r.a.ink}}" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+<span style="font-size: 21px; font-weight: 800">{{r.a.label}}</span>
+</div>
+</div>
+</template>
+</div>
+<p style="margin: 0; font-size: 17px; color: #4F616B; text-align: center">Your teacher turned this page on. Only you can see it here.</p>
+</div>
+</template>
+<div id="stage"><div id="screen-root"></div></div>
+<a class="demo-home" href="index.html">Demo menu</a>
+<script src="assets/runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+renderVals() {
+const E = {"happy": {"label": "Happy", "fill": "#FFE08A", "ink": "#6B4500", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M15 28Q24 38 33 28"}, "okay": {"label": "Okay", "fill": "#BDE7DF", "ink": "#0E5A52", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M17 31h14"}, "sad": {"label": "Sad", "fill": "#C9DBF5", "ink": "#1E3F73", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M16 34Q24 27 32 34M13 15L20 13M35 15L28 13"}, "angry": {"label": "Angry", "fill": "#FFC9B3", "ink": "#8A2B0D", "eyes": "M17 21v.01M31 21v.01", "eyeW": 4.5, "lines": "M13 14L21 18M35 14L27 18M17 34Q24 29 31 34"}, "anxious": {"label": "Anxious", "fill": "#DCCDF5", "ink": "#4A2A80", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M14 15Q17 12 21 14M27 14Q31 12 34 15M15 33Q18 30 21 33Q24 36 27 33Q30 30 33 33"}, "lonely": {"label": "Lonely", "fill": "#DDE8B8", "ink": "#3F4D12", "eyes": "M17 24v.01M31 24v.01", "eyeW": 4.5, "lines": "M14 18Q17 16 20 18M28 18Q31 16 34 18M20 34Q24 31.5 28 34"}, "skip": {"label": "Skipped", "fill": "#EEF2F3", "ink": "#8A9AA2", "eyes": "M24 24", "eyeW": 0, "lines": "M17 24h14"}};
+const rows = [
+['Today, Fri 18 Dec','Morning','okay','skip'],
+['Thu 17 Dec','Full day','anxious','okay'],
+['Wed 16 Dec','Full day','happy','happy'],
+['Tue 15 Dec','Full day','lonely','okay'],
+['Mon 14 Dec','Full day','sad','happy']
+].map((r) => ({ day: r[0], lesson: r[1], b: E[r[2]], a: E[r[3]] }));
+rows[0].a = { ...E.skip, label: 'Not yet' };
+return { rows };
+}
+}
+window.mountPrototype(Component);
+})();
+(function(){var r=document.getElementById('screen-root');function fit(){var s=Math.min((innerWidth-24)/1280,(innerHeight-24)/800);r.style.transform='scale('+s+')';}addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

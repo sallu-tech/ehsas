@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehsas – Sign in or create account</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito:wght@700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F5E73}a:hover{color:#0B4A5B}
+.nav a:hover{background:#EEF4F5}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid #E6ECEE;padding:12px 16px;text-align:left;vertical-align:middle}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t tbody tr:hover td,.t tbody tr:hover th{background:#F8FAFA}
+</style>
+<style>
+
+.demo-home{position:fixed;right:12px;bottom:12px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(23,38,46,.72);padding:9px 14px;border-radius:999px;text-decoration:none;opacity:.55;transition:opacity .15s}
+.demo-home:hover,.demo-home:focus{opacity:1;color:#fff}
+</style>
+</head>
+<body>
+<template id="screen-template">
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #17262E">
+<section style="flex: 1 1 420px; background: #0F5E73; color: #FFFFFF; padding: 40px clamp(24px, 5vw, 64px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; position: relative; overflow: hidden">
+<a href="web-welcome.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FFFFFF"></rect><path d="M13 16v.01M27 16v.01" stroke="#0F5E73" stroke-width="4" stroke-linecap="round"></path><path d="M12 23q8 8 16 0" stroke="#F4A261" stroke-width="3.5" fill="none" stroke-linecap="round"></path></svg><span style="font-family: Nunito, sans-serif; font-size: 26px; font-weight: 900">Ehsas</span></a>
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 460px">
+<div style="display: flex; gap: 8px"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#FFE08A" stroke="#6B4500" stroke-width="2.5"></circle><path d="M17 20v.01M31 20v.01" stroke="#6B4500" stroke-width="4.5" stroke-linecap="round" fill="none"></path><path d="M15 28Q24 38 33 28" stroke="#6B4500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#BDE7DF" stroke="#0E5A52" stroke-width="2.5"></circle><path d="M17 20v.01M31 20v.01" stroke="#0E5A52" stroke-width="4.5" stroke-linecap="round" fill="none"></path><path d="M17 31h14" stroke="#0E5A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#C9DBF5" stroke="#1E3F73" stroke-width="2.5"></circle><path d="M17 20v.01M31 20v.01" stroke="#1E3F73" stroke-width="4.5" stroke-linecap="round" fill="none"></path><path d="M16 34Q24 27 32 34M13 15L20 13M35 15L28 13" stroke="#1E3F73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#FFC9B3" stroke="#8A2B0D" stroke-width="2.5"></circle><path d="M17 21v.01M31 21v.01" stroke="#8A2B0D" stroke-width="4.5" stroke-linecap="round" fill="none"></path><path d="M13 14L21 18M35 14L27 18M17 34Q24 29 31 34" stroke="#8A2B0D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#DCCDF5" stroke="#4A2A80" stroke-width="2.5"></circle><path d="M17 20v.01M31 20v.01" stroke="#4A2A80" stroke-width="4.5" stroke-linecap="round" fill="none"></path><path d="M14 15Q17 12 21 14M27 14Q31 12 34 15M15 33Q18 30 21 33Q24 36 27 33Q30 30 33 33" stroke="#4A2A80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#DDE8B8" stroke="#3F4D12" stroke-width="2.5"></circle><path d="M17 24v.01M31 24v.01" stroke="#3F4D12" stroke-width="4.5" stroke-linecap="round" fill="none"></path><path d="M14 18Q17 16 20 18M28 18Q31 16 34 18M20 34Q24 31.5 28 34" stroke="#3F4D12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></div>
+<h2 style="margin: 0; font-family: Nunito, sans-serif; font-size: 40px; line-height: 1.1; font-weight: 900">Every feeling counts.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D7EBEF">Set up your classes once. Your students check in on the classroom tablet, and you review the results here.</p>
+</div>
+<p style="margin: 0; font-size: 13px; color: #D7EBEF">Students don’t need accounts. Only teachers sign in.</p>
+</section>
+<section style="flex: 1 1 480px; padding: 56px clamp(24px, 5vw, 80px); box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 22px">
+<div role="tablist" style="display: flex; background: #F4F7F7; border-radius: 12px; padding: 4px">
+<button type="button" role="tab" aria-selected="{{inSel}}" onClick="{{showIn}}" style="flex: 1; height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background: {{inBg}}; color: #17262E">Sign in</button>
+<button type="button" role="tab" aria-selected="{{upSel}}" onClick="{{showUp}}" style="flex: 1; height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background: {{upBg}}; color: #17262E">Create account</button>
+</div>
+<template data-if="{{signIn}}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div><h1 style="margin: 0; font-family: Nunito, sans-serif; font-size: 30px; font-weight: 900">Welcome back</h1><p style="margin: 6px 0 0; color: #4F616B">Sign in to see your classes.</p></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">School email<input type="email" placeholder="name@school.edu.pk" autocomplete="email" style="height: 46px; border-radius: 12px; border: 1px solid #CBD6DA; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 400; color: #17262E"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Password<input type="password" placeholder="Your password" autocomplete="current-password" style="height: 46px; border-radius: 12px; border: 1px solid #CBD6DA; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 400; color: #17262E"></label>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px">Keep me signed in</label><a href="web-login.html">Forgot password?</a></div>
+<a href="web-dashboard.html" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; box-sizing: border-box; background: #0F5E73; color: #FFFFFF; border: 1px solid #0F5E73">Sign in</a>
+</div>
+</template>
+<template data-if="{{signUp}}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div><h1 style="margin: 0; font-family: Nunito, sans-serif; font-size: 30px; font-weight: 900">Create your teacher account</h1><p style="margin: 6px 0 0; color: #4F616B">It takes about a minute.</p></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Full name<input type="text" placeholder="e.g. Hina Raza" autocomplete="name" style="height: 46px; border-radius: 12px; border: 1px solid #CBD6DA; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 400; color: #17262E"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">School name (optional)<input type="text" placeholder="e.g. City Grammar School" style="height: 46px; border-radius: 12px; border: 1px solid #CBD6DA; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 400; color: #17262E"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">School email<input type="email" placeholder="name@school.edu.pk" autocomplete="email" style="height: 46px; border-radius: 12px; border: 1px solid #CBD6DA; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 400; color: #17262E"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Password<input type="password" placeholder="At least 8 characters" autocomplete="new-password" style="height: 46px; border-radius: 12px; border: 1px solid #CBD6DA; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 400; color: #17262E"></label>
+<label style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.5"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px">I agree to the terms and privacy policy, and will use fictional names in demos.</label>
+<a href="web-dashboard.html" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; box-sizing: border-box; background: #0F5E73; color: #FFFFFF; border: 1px solid #0F5E73">Create account</a>
+</div>
+</template>
+</div>
+</section>
+</div>
+</template>
+<div id="stage"><div id="screen-root"></div></div>
+<a class="demo-home" href="index.html">Demo menu</a>
+<script src="assets/runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tab: 'in' }; }
+renderVals() {
+const t = this.state.tab;
+return { signIn: t === 'in', signUp: t === 'up', inSel: t === 'in' ? 'true' : 'false', upSel: t === 'up' ? 'true' : 'false',
+inBg: t === 'in' ? '#FFFFFF' : 'transparent', upBg: t === 'up' ? '#FFFFFF' : 'transparent',
+showIn: () => this.setState({ tab: 'in' }), showUp: () => this.setState({ tab: 'up' }) };
+}
+}
+window.mountPrototype(Component);
+})();
+
+</script>
+</body>
+</html>

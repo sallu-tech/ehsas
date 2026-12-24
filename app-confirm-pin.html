@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehsas app – Confirm it’s you</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F5E73}a:hover{color:#0B4A5B}
+.key:active{background:#E3F0F2 !important}
+</style>
+<style>
+html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#screen-root{width:1280px;height:800px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45);border-radius:18px;overflow:hidden}
+.demo-home{position:fixed;right:12px;bottom:12px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(23,38,46,.72);padding:9px 14px;border-radius:999px;text-decoration:none;opacity:.55;transition:opacity .15s}
+.demo-home:hover,.demo-home:focus{opacity:1;color:#fff}
+</style>
+</head>
+<body>
+<template id="screen-template">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F4F7F7; font-family: Nunito, system-ui, sans-serif; color: #17262E; display: flex; padding: 28px 40px 40px; gap: 40px">
+<section style="flex: 1; display: flex; flex-direction: column; gap: 24px">
+<a href="app-student-list.html" aria-label="Back to class list" style="width: 56px; height: 56px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE5E8; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17262E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+</a>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding-bottom: 60px">
+<span style="width: 120px; height: 120px; border-radius: 50%; background: #E3F0F2; color: #0B4A5B; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900">SM</span>
+<h1 style="margin: 0; font-size: 56px; font-weight: 900; line-height: 1.1">Hi, Sara Malik!</h1>
+<p style="margin: 0; font-size: 26px; color: #4F616B; font-weight: 600; max-width: 480px">Enter your 4-digit PIN so we know it’s really you.</p>
+<a href="app-student-list.html" style="font-size: 20px; font-weight: 800">Not you? Go back</a>
+</div>
+</section>
+<section style="width: 520px; background: #FFFFFF; border: 1px solid #DDE5E8; border-radius: 32px; padding: 36px 44px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 26px">
+<div role="img" aria-label="{{dotsLabel}}" style="display: flex; gap: 22px; height: 32px; align-items: center">
+<template data-for="{{dots}}" data-as="d">
+<span style="width: 26px; height: 26px; border-radius: 50%; border: 3px solid #0F5E73; background: {{d.fill}}"></span>
+</template>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%">
+<template data-for="{{keys}}" data-as="k">
+<button class="key" type="button" onClick="{{k.press}}" aria-label="{{k.label}}" style="height: 84px; border-radius: 20px; border: 2px solid #DDE5E8; background: #F4F7F7; font: inherit; font-size: 34px; font-weight: 800; color: #17262E; cursor: pointer">{{k.text}}</button>
+</template>
+</div>
+<template data-if="{{ready}}">
+<a href="app-home.html" style="width: 100%; height: 72px; border-radius: 999px; background: #0F5E73; color: #FFFFFF; text-decoration: none; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center">Continue</a>
+</template>
+<template data-if="{{notReady}}">
+<p style="margin: 0; height: 72px; display: flex; align-items: center; font-size: 19px; color: #4F616B; font-weight: 600">Forgot your PIN? Ask your teacher.</p>
+</template>
+</section>
+</div>
+</template>
+<div id="stage"><div id="screen-root"></div></div>
+<a class="demo-home" href="index.html">Demo menu</a>
+<script src="assets/runtime.js"></script>
+<script>
+(function () {
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { pin: '' }; }
+renderVals() {
+const pin = this.state.pin;
+const add = (n) => () => { if (this.state.pin.length < 4) this.setState({ pin: this.state.pin + n }); };
+const keys = ['1','2','3','4','5','6','7','8','9'].map((n) => ({ text: n, label: n, press: add(n) }));
+keys.push({ text: 'C', label: 'Clear', press: () => this.setState({ pin: '' }) });
+keys.push({ text: '0', label: '0', press: add('0') });
+keys.push({ text: '⌫', label: 'Delete last digit', press: () => this.setState({ pin: this.state.pin.slice(0, -1) }) });
+const dots = [0,1,2,3].map((i) => ({ fill: i < pin.length ? '#0F5E73' : 'transparent' }));
+return { keys, dots, dotsLabel: pin.length + ' of 4 digits entered', ready: pin.length === 4, notReady: pin.length < 4 };
+}
+}
+window.mountPrototype(Component);
+})();
+(function(){var r=document.getElementById('screen-root');function fit(){var s=Math.min((innerWidth-24)/1280,(innerHeight-24)/800);r.style.transform='scale('+s+')';}addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>
