@@ -12,10 +12,12 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 </style>
 <style>
 html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:fixed;left:0;right:0;top:0;bottom:64px;display:flex;align-items:center;justify-content:center}
+.demo-home.tablet{right:auto;left:50%;transform:translateX(-50%);bottom:12px}
 #screen-root{width:1280px;height:800px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45);border-radius:18px;overflow:hidden}
-.demo-home{position:fixed;right:12px;bottom:12px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(23,38,46,.72);padding:9px 14px;border-radius:999px;text-decoration:none;opacity:.55;transition:opacity .15s}
-.demo-home:hover,.demo-home:focus{opacity:1;color:#fff}
+.demo-home{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;font:700 14px/1 Inter,system-ui,sans-serif;color:#fff;background:#0F5E73;border:2px solid #fff;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.demo-home:hover,.demo-home:focus{background:#0B4A5B;color:#fff}
+.demo-home svg{flex:none}
 </style>
 </head>
 <body>
@@ -50,7 +52,7 @@ If you feel unsafe or need help right now, please tell your teacher or another a
 </div>
 </template>
 <div id="stage"><div id="screen-root"></div></div>
-<a class="demo-home" href="index.html">Demo menu</a>
+<a class="demo-home tablet" href="index.html" title="Back to demo home: switch between Student app and Teacher dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Demo home</a>
 <script src="assets/runtime.js"></script>
 <script>
 (function () {
@@ -63,7 +65,7 @@ return { whens };
 }
 window.mountPrototype(Component);
 })();
-(function(){var r=document.getElementById('screen-root');function fit(){var s=Math.min((innerWidth-24)/1280,(innerHeight-24)/800);r.style.transform='scale('+s+')';}addEventListener('resize',fit);fit();})();
+(function(){var r=document.getElementById('screen-root');function fit(){var s=Math.min((innerWidth-24)/1280,(innerHeight-88)/800);r.style.transform='scale('+s+')';}addEventListener('resize',fit);fit();})();
 </script>
 </body>
 </html>

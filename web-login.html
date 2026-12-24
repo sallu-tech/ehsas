@@ -16,9 +16,10 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 .t tbody tr:hover td,.t tbody tr:hover th{background:#F8FAFA}
 </style>
 <style>
-
-.demo-home{position:fixed;right:12px;bottom:12px;z-index:9999;font:600 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(23,38,46,.72);padding:9px 14px;border-radius:999px;text-decoration:none;opacity:.55;transition:opacity .15s}
-.demo-home:hover,.demo-home:focus{opacity:1;color:#fff}
+body{padding-bottom:80px}
+.demo-home{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;font:700 14px/1 Inter,system-ui,sans-serif;color:#fff;background:#0F5E73;border:2px solid #fff;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.demo-home:hover,.demo-home:focus{background:#0B4A5B;color:#fff}
+.demo-home svg{flex:none}
 </style>
 </head>
 <body>
@@ -65,7 +66,7 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 </div>
 </template>
 <div id="stage"><div id="screen-root"></div></div>
-<a class="demo-home" href="index.html">Demo menu</a>
+<a class="demo-home" href="index.html" title="Back to demo home: switch between Student app and Teacher dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Demo home</a>
 <script src="assets/runtime.js"></script>
 <script>
 (function () {
