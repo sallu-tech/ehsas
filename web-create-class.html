@@ -82,7 +82,7 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 <template data-if="{{s2}}">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: Nunito, sans-serif; font-size: 22px; font-weight: 800">Add students</h2>
-<p style="margin: 0; font-size: 14px; color: #4F616B">Type each student’s name. The student number is optional, unless two students have the same name.</p>
+<p style="margin: 0; font-size: 14px; color: #4F616B">Type each student’s name. Every student needs their own student number. The next free one is filled in; you can type the school’s roll number instead.</p>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <template data-for="{{manualRows}}" data-as="m">
@@ -133,7 +133,7 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 <script>
 (function () {
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { step: 1, rows: [{ name: 'Ayesha Khan', no: 'ST-002' }, { name: 'Ali Ahmed', no: 'ST-001' }, { name: '', no: '' }], teachers: ['Ms. Hina Raza (you)', 'Ms. Rida Khan', 'Mr. Salman Ahmed'], email: '', emailErr: '' }; }
+constructor(p) { super(p); this.state = { step: 1, rows: [{ name: 'Ayesha Khan', no: 'ST-002' }, { name: 'Ali Ahmed', no: 'ST-001' }, { name: '', no: 'ST-003' }], teachers: ['Ms. Hina Raza (you)', 'Ms. Rida Khan', 'Mr. Salman Ahmed'], email: '', emailErr: '' }; }
 renderVals() {
 const st = this.state.step;
 const defs = [['Class details','Name, grade, teachers'],['Add students','Type names in'],['Check the list','Fix any errors'],['Save class','Ready to use']];
@@ -149,10 +149,9 @@ const sharedText = n > 1 ? 'Shared by ' + n + ' teachers.' : 'Only you can see i
 const norm = (x) => x.trim().toLowerCase().replace(/ +/g, ' ');
 const setRow = (i, k) => (e) => { const v = e.target.value; this.setState({ rows: this.state.rows.map((r, x) => x === i ? { ...r, [k]: v } : r) }); };
 const manualRows = this.state.rows.map((r, i) => {
-const same = !!norm(r.name) && this.state.rows.some((o, x) => x !== i && norm(o.name) === norm(r.name));
 const used = !!norm(r.no) && this.state.rows.some((o, x) => x !== i && norm(o.no) === norm(r.no));
-const err = same && !norm(r.no) ? 'Another ' + r.name.trim() + ' is already in this class. Add a student number so they can be told apart.' : used ? 'This student number is used twice. Each number must be different.' : '';
-return { ...r, err, hint: same ? 'Student number (required)' : 'Student number (optional)', border: err ? '#C2541B' : '#CBD6DA', onName: setRow(i, 'name'), onNo: setRow(i, 'no') }; });
+const err = norm(r.name) && !norm(r.no) ? 'A student number is required.' : used ? 'This student number is used twice. Each number must be different.' : '';
+return { ...r, err, hint: 'Student number', border: err ? '#C2541B' : '#CBD6DA', onName: setRow(i, 'name'), onNo: setRow(i, 'no') }; });
 const blocked = st === 2 && manualRows.some((r) => r.err);
 const ok = { border: '#E6ECEE', bg: '#FFFFFF', noteInk: '#1F6B3A' };
 const bad = { border: '#F4C9A6', bg: '#FFF9F3', noteInk: '#8A3D0E' };
@@ -164,7 +163,7 @@ const review = [
 { n: 5, name: 'Daniyal Shah', no: 'ST-005', note: '✓ Looks good', ...ok }];
 const go = (n) => this.setState({ step: Math.min(4, Math.max(1, n)) });
 return { steps, s1: st === 1, s2: st === 2, s3: st === 3, s4: st === 4, showNav: st < 4,
-addRow: () => this.setState({ rows: [...this.state.rows, { name: '', no: '' }] }), manualRows, teachers, email: this.state.email, emailErr: this.state.emailErr, onEmail, addTeacher, sharedText, review,
+addRow: () => { const top = Math.max(0, ...this.state.rows.map((r) => Number((r.no.match(/[0-9]+$/) || [0])[0]))); this.setState({ rows: [...this.state.rows, { name: '', no: 'ST-' + String(top + 1).padStart(3, '0') }] }); }, manualRows, teachers, email: this.state.email, emailErr: this.state.emailErr, onEmail, addTeacher, sharedText, review,
 openRoster: () => { try { sessionStorage.setItem('ehsas-newclass', '1'); } catch (e) {} },
 back: () => st === 1 ? null : go(st - 1), backLabel: st === 1 ? 'Cancel' : 'Back',
 next: () => blocked ? null : go(st + 1), nextLabel: st === 3 ? 'Save class' : 'Continue' };
