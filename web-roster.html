@@ -100,7 +100,7 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 <script>
 (function () {
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { teachers: ['Ms. Hina Raza (you)', 'Ms. Rida Khan', 'Mr. Salman Ahmed'], email: '', emailErr: '', name: '', no: '', msg: '', ok: false, added: [], query: '', page: 0, ask: null, fresh: null, pins: {} }; }
+constructor(p) { super(p); this.state = { teachers: ['Ms. Hina Raza (you)', 'Ms. Rida Khan', 'Mr. Salman Ahmed'], email: '', emailErr: '', name: '', no: '', msg: '', ok: false, added: [], query: '', page: 0, ask: null, fresh: null, pins: {}, rollNew: false }; try { this.state.rollNew = sessionStorage.getItem('ehsas-newclass') === '1'; } catch (e) {} }
 renderVals() {
 const teachers = this.state.teachers.map((name, i) => ({ name, canRemove: i > 0, remove: () => this.setState({ teachers: this.state.teachers.filter((x) => x !== name) }) }));
 const onEmail = (e) => this.setState({ email: e.target.value, emailErr: '' });
@@ -108,7 +108,7 @@ const addTeacher = () => { const v = this.state.email.trim().toLowerCase();
 if (!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(v)) return this.setState({ emailErr: 'Enter the teacher’s school email, for example name@school.edu.pk' });
 if (this.state.teachers.includes(v)) return this.setState({ emailErr: 'This teacher is already in the class.' });
 this.setState({ teachers: [...this.state.teachers, v], email: '', emailErr: '' }); };
-const roll = ['Ali Ahmed','Ayesha Khan','Bilal Hussain','Daniyal Shah','Eman Qureshi','Fatima Noor','Hamza Iqbal','Hira Javed','Ibrahim Siddiqui','Iqra Butt','Kashif Mirza','Laiba Aslam','Maham Tariq','Ali Ahmed','Noor Fatima','Omar Farooq','Rida Saleem','Saad Anwar','Sara Malik','Taha Rehman','Umaima Zafar','Usman Ghani','Zainab Akhtar','Zoya Haider'].map((name, i) => ({ name, i, id: 's' + i, no: 'ST-' + String(i + 1).padStart(3, '0'), pin: this.state.pins['s' + i] || String(1001 + i) }));
+const roll = ['Ali Ahmed','Ayesha Khan','Bilal Hussain','Daniyal Shah','Eman Qureshi','Fatima Noor','Hamza Iqbal','Hira Javed','Ibrahim Siddiqui','Iqra Butt','Kashif Mirza','Laiba Aslam','Maham Tariq','Ali Ahmed','Noor Fatima','Omar Farooq','Rida Saleem','Saad Anwar','Sara Malik','Taha Rehman','Umaima Zafar','Usman Ghani','Zainab Akhtar','Zoya Haider'].map((name, i) => ({ name, i, id: 's' + i, no: 'ST-' + String(i + 1).padStart(3, '0'), pin: this.state.pins['s' + i] || (i === 0 ? '1001' : i === 13 ? '1014' : String(1000 + (i * 3719 + 2741) % 9000)), isNew: this.state.rollNew }));
 const all = [...roll, ...this.state.added.map((x) => ({ ...x, pin: this.state.pins[x.id] || x.pin }))];
 const norm = (x) => x.trim().toLowerCase().replace(/ +/g, ' ');
 const canon = (x) => { const v = x.trim().toUpperCase(); return /^(ST-?)?[0-9]+$/.test(v) ? 'ST-' + v.replace(/[^0-9]/g, '').padStart(3, '0') : v; };
@@ -142,7 +142,7 @@ ask1: () => this.setState({ ask: x.id, fresh: null }), confirm: () => { const p 
 const from = page * size;
 const showing = list.length ? 'Showing ' + (from + 1) + '–' + (from + rows.length) + ' of ' + list.length + (q ? ' matching' : '') : 'No matches';
 const fresh = all.filter((x) => x.isNew).map((x) => ({ name: x.name, no: x.no || 'No student number', pin: x.pin }));
-return { newPins: fresh, hasNew: fresh.length > 0, newCount: fresh.length, hideNew: () => this.setState({ added: this.state.added.map((x) => ({ ...x, isNew: false })), msg: '', ok: false }), rows, empty: !list.length, showing, query: this.state.query, onQuery: (e) => this.setState({ query: e.target.value, page: 0, ask: null, fresh: null }),
+return { newPins: fresh, hasNew: fresh.length > 0, newCount: fresh.length, hideNew: () => { try { sessionStorage.removeItem('ehsas-newclass'); } catch (e) {} this.setState({ rollNew: false, added: this.state.added.map((x) => ({ ...x, isNew: false })), msg: '', ok: false }); }, rows, empty: !list.length, showing, query: this.state.query, onQuery: (e) => this.setState({ query: e.target.value, page: 0, ask: null, fresh: null }),
 prev: () => this.setState({ page: Math.max(0, page - 1), ask: null, fresh: null }), next: () => this.setState({ page: Math.min(pages - 1, page + 1), ask: null, fresh: null }), teachers, email: this.state.email, emailErr: this.state.emailErr, onEmail, addTeacher, count: all.length, name, no, onName: set('name'), onNo: set('no'), noHint: same.length ? 'Student number (required)' : 'Student number (optional)',
 add, msg: this.state.msg || live, msgInk: this.state.ok ? '#1F6B3A' : '#8A3D0E' };
 }
