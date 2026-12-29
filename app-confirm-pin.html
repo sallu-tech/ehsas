@@ -30,8 +30,9 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17262E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
 </a>
 <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding-bottom: 60px">
-<span style="width: 120px; height: 120px; border-radius: 50%; background: #E3F0F2; color: #0B4A5B; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900">SM</span>
-<h1 style="margin: 0; font-size: 56px; font-weight: 900; line-height: 1.1">Hi, Sara Malik!</h1>
+<span style="width: 120px; height: 120px; border-radius: 50%; background: #E3F0F2; color: #0B4A5B; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900">{{initials}}</span>
+<h1 style="margin: 0; font-size: 56px; font-weight: 900; line-height: 1.1">Hi, {{name}}!</h1>
+<template data-if="{{same}}"><span style="align-self: flex-start; background: #E3F0F2; color: #0B4A5B; font-size: 22px; font-weight: 800; padding: 8px 18px; border-radius: 999px">Student No. {{no}}</span></template>
 <p style="margin: 0; font-size: 26px; color: #4F616B; font-weight: 600; max-width: 480px">Enter your 4-digit PIN so we know it’s really you.</p>
 <a href="app-student-list.html" style="font-size: 20px; font-weight: 800">Not you? Go back</a>
 </div>
@@ -50,6 +51,9 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 <template data-if="{{ready}}">
 <a href="app-home.html" style="width: 100%; height: 72px; border-radius: 999px; background: #0F5E73; color: #FFFFFF; text-decoration: none; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center">Continue</a>
 </template>
+<template data-if="{{wrong}}">
+<p role="alert" style="margin: 0; min-height: 72px; display: flex; align-items: center; font-size: 18px; color: #8A2B0D; font-weight: 700; line-height: 1.35; text-align: center">This PIN is not for {{name}}, No. {{no}}. Press C to try again, or go back and pick your own card.</p>
+</template>
 <template data-if="{{notReady}}">
 <p style="margin: 0; height: 72px; display: flex; align-items: center; font-size: 19px; color: #4F616B; font-weight: 600">Forgot your PIN? Ask your teacher.</p>
 </template>
@@ -64,14 +68,19 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 class Component extends DCLogic {
 constructor(p) { super(p); this.state = { pin: '' }; }
 renderVals() {
+const mem = (() => { try { return JSON.parse(sessionStorage.getItem('ehsas-demo') || '{}') || {}; } catch (e) { return {}; } })();
+const who = mem.who || { name: 'Sara Malik', no: '019', same: false };
+const save = (x) => { try { sessionStorage.setItem('ehsas-demo', JSON.stringify({ ...mem, ...x })); } catch (e) {} };
+const first = who.name.split(' ')[0]; const initials = who.name.split(' ').map((w) => w[0]).join('');
 const pin = this.state.pin;
+const twin = who.same ? (who.no === '001' ? '1014' : '1001') : null; const wrong = pin.length === 4 && pin === twin;
 const add = (n) => () => { if (this.state.pin.length < 4) this.setState({ pin: this.state.pin + n }); };
 const keys = ['1','2','3','4','5','6','7','8','9'].map((n) => ({ text: n, label: n, press: add(n) }));
 keys.push({ text: 'C', label: 'Clear', press: () => this.setState({ pin: '' }) });
 keys.push({ text: '0', label: '0', press: add('0') });
 keys.push({ text: '⌫', label: 'Delete last digit', press: () => this.setState({ pin: this.state.pin.slice(0, -1) }) });
 const dots = [0,1,2,3].map((i) => ({ fill: i < pin.length ? '#0F5E73' : 'transparent' }));
-return { keys, dots, dotsLabel: pin.length + ' of 4 digits entered', ready: pin.length === 4, notReady: pin.length < 4 };
+return { keys, dots, dotsLabel: pin.length + ' of 4 digits entered', initials, name: who.name, no: who.no, same: !!who.same, wrong, ready: pin.length === 4 && !wrong, notReady: pin.length < 4 };
 }
 }
 window.mountPrototype(Component);

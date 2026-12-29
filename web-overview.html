@@ -44,7 +44,7 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 40px) 48px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; justify-content: space-between">
-<div><h1 style="margin: 0; font-family: Nunito, 'Noto Naskh Arabic', sans-serif; font-size: 30px; font-weight: 900; color: #17262E">Class overview</h1><p style="margin: 4px 0 0; color: #4F616B; font-size: 15px">How Grade 8 – Blue is feeling today</p></div>
+<div><h1 style="margin: 0; font-family: Nunito, 'Noto Naskh Arabic', sans-serif; font-size: 30px; font-weight: 900; color: #17262E">Class overview</h1><p style="margin: 4px 0 0; color: #4F616B; font-size: 15px">How Grade 8 – Blue is feeling today · check-in by Ms. Rida Khan · check-out by Mr. Salman Ahmed</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #4F616B"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Class</span><select style="height: 44px; border-radius: 12px; border: 1px solid #CBD6DA; padding: 0 12px; font: inherit; font-size: 14px; background: #FFFFFF; color: #17262E"><option>Grade 8 – Blue</option><option>Grade 8 – Green</option><option>Grade 7 – Red</option><option>Grade 9 – Yellow</option></select></label><label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #4F616B"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Day</span><select style="height: 44px; border-radius: 12px; border: 1px solid #CBD6DA; padding: 0 12px; font: inherit; font-size: 14px; background: #FFFFFF; color: #17262E"><option>Today, Fri 18 Dec</option><option>Thu 17 Dec</option><option>Wed 16 Dec</option></select></label></div>
 </div>
 <nav aria-label="Class sections" style="display: flex; gap: 4px; border-bottom: 1px solid #DDE5E8"><a href="web-roster.html" style="padding: 10px 16px; text-decoration: none; font-size: 15px; font-weight: 600; color: #4F616B; border-bottom: 3px solid transparent; margin-bottom: -1px">Roster</a><a href="web-overview.html" aria-current="page" style="padding: 10px 16px; text-decoration: none; font-size: 15px; font-weight: 600; color: #0F5E73; border-bottom: 3px solid #0F5E73; margin-bottom: -1px">Overview</a><a href="web-weekly-report.html" style="padding: 10px 16px; text-decoration: none; font-size: 15px; font-weight: 600; color: #4F616B; border-bottom: 3px solid transparent; margin-bottom: -1px">Weekly report</a></nav>
@@ -57,7 +57,7 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 <button type="button" role="tab" aria-selected="{{outSel}}" onClick="{{showOut}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: {{outBg}}">Check-out</button>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: #33454E"><strong style="color: #17262E">{{responded}} of 24 responded</strong><span>{{skipped}} skipped</span><span>{{waiting}} not yet</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: #33454E"><strong style="color: #17262E">{{responded}} of 24 responded</strong><span>{{skipped}} skipped</span><span>{{waiting}} not yet</span><span>{{takenBy}}</span></div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <template data-for="{{bars}}" data-as="b">
 <div title="{{b.tip}}" style="display: grid; grid-template-columns: 190px minmax(0, 1fr) 96px; align-items: center; gap: 12px">
@@ -70,7 +70,7 @@ a{color:#0F5E73}a:hover{color:#0B4A5B}
 <p style="margin: 0; font-size: 12px; color: #4F616B">Percentages are of students who responded. These are students’ own feelings, not an assessment.</p>
 </section>
 <section style="background: #FFFFFF; border: 1px solid #DDE5E8; border-radius: 18px; overflow-x: auto">
-<div style="padding: 20px 20px 10px; display: flex; flex-direction: column; gap: 12px"><div><h2 style="margin: 0; font-family: Nunito, 'Noto Naskh Arabic', sans-serif; font-size: 20px; font-weight: 800">Who has responded</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4F616B">Private to you. Never shown on the classroom screen.</p></div>
+<div style="padding: 20px 20px 10px; display: flex; flex-direction: column; gap: 12px"><div><h2 style="margin: 0; font-family: Nunito, 'Noto Naskh Arabic', sans-serif; font-size: 20px; font-weight: 800">Who has responded</h2><p style="margin: 4px 0 0; font-size: 13px; color: #4F616B">Only this class’s teachers can see this. Never shown on the classroom screen.</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <label style="flex: 1 1 200px; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid #CBD6DA; background: #FFFFFF; color: #4F616B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" aria-label="Search students" placeholder="Search by name or number" value="{{query}}" onChange="{{onQuery}}" style="border: 0; outline: none; font: inherit; font-size: 14px; flex: 1; min-width: 0; background: transparent; color: #17262E"></label>
 <label style="display: flex; align-items: center"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Filter students</span><select value="{{filter}}" onChange="{{onFilter}}" style="height: 42px; border-radius: 10px; border: 1px solid #CBD6DA; padding: 0 10px; font: inherit; font-size: 14px; background: #FFFFFF; color: #17262E"><option value="all">All students</option><option value="noin">No check-in yet</option><option value="noout">No check-out yet</option><option value="skip">Skipped a check</option><option value="hard">Chose Sad, Angry, Anxious or Lonely</option></select></label>
@@ -109,13 +109,13 @@ const max = Math.max(...Object.values(c), 1);
 const bars = Object.keys(EMO).map((k) => { const n = c[k]; const pct = total ? Math.round(n * 100 / total) + '%' : '0%';
 return { ...EMO[k], n, pct, w: (n ? Math.max(2, n * 100 / max) : 0) + '%', tip: EMO[k].label + ': ' + n + ' students (' + pct + ')' }; });
 const on = (x) => s === x;
-const NAMES = ["Ali Ahmed", "Ayesha Khan", "Bilal Hussain", "Daniyal Shah", "Eman Qureshi", "Fatima Noor", "Hamza Iqbal", "Hira Javed", "Ibrahim Siddiqui", "Iqra Butt", "Kashif Mirza", "Laiba Aslam", "Maham Tariq", "Mustafa Riaz", "Noor Fatima", "Omar Farooq", "Rida Saleem", "Saad Anwar", "Sara Malik", "Taha Rehman", "Umaima Zafar", "Usman Ghani", "Zainab Akhtar", "Zoya Haider"];
+const NAMES = ["Ali Ahmed", "Ayesha Khan", "Bilal Hussain", "Daniyal Shah", "Eman Qureshi", "Fatima Noor", "Hamza Iqbal", "Hira Javed", "Ibrahim Siddiqui", "Iqra Butt", "Kashif Mirza", "Laiba Aslam", "Maham Tariq", "Ali Ahmed", "Noor Fatima", "Omar Farooq", "Rida Saleem", "Saad Anwar", "Sara Malik", "Taha Rehman", "Umaima Zafar", "Usman Ghani", "Zainab Akhtar", "Zoya Haider"];
 const CIN = ["happy", "anxious", "lonely", "happy", "okay", "happy", "skip", "okay", "none", "happy", "angry", "okay", "happy", "none", "sad", "happy", "okay", "none", "okay", "happy", "sad", "none", "happy", "none"]; const COUT = ["happy", "okay", "sad", "happy", "happy", "happy", "skip", "happy", "none", "happy", "angry", "okay", "happy", "none", "happy", "happy", "none", "none", "none", "happy", "okay", "none", "none", "none"];
 const TINTS = [["#E3F0F2", "#0B4A5B"], ["#FDEBDC", "#8A3D0E"], ["#E8E3F7", "#46307A"], ["#E1ECFA", "#1E3F73"]];
 const cellOf = (k) => EMO[k] ? { ...EMO[k], emo: true, skip: false, none: false } : { emo: false, skip: k === 'skip', none: k === 'none' };
 const hard = ['sad', 'angry', 'anxious', 'lonely'];
 const q = this.state.query.trim().toLowerCase(); const f = this.state.filter;
-const rows = NAMES.map((n, i) => ({ n, i, no: 'ST-' + String(i + 1).padStart(3, '0') })).filter(({ n, i, no }) => {
+const rows = NAMES.map((n, i) => ({ n, i, no: 'ST-' + String(i + 1).padStart(3, '0') })).sort((a, b) => a.n.localeCompare(b.n) || a.i - b.i).filter(({ n, i, no }) => {
 if (q && !n.toLowerCase().includes(q) && !no.toLowerCase().includes(q)) return false;
 if (f === 'noin') return CIN[i] === 'none';
 if (f === 'noout') return COUT[i] === 'none';
@@ -124,7 +124,7 @@ if (f === 'hard') return hard.includes(CIN[i]) || hard.includes(COUT[i]);
 return true; }).map(({ n, i, no }) => ({ name: n, no, initials: n.split(' ').map((w) => w[0]).join(''), bg: TINTS[i % 4][0], fg: TINTS[i % 4][1], ci: cellOf(CIN[i]), co: cellOf(COUT[i]) }));
 return { rows, shown: rows.length, empty: rows.length === 0, query: this.state.query, filter: f,
 onQuery: (e) => this.setState({ query: e.target.value }), onFilter: (e) => this.setState({ filter: e.target.value }),
-bars, responded: total, skipped: meta[s].skipped, waiting: meta[s].waiting,
+bars, takenBy: s === 'in' ? 'Taken by Ms. Rida Khan, first class' : 'Taken by Mr. Salman Ahmed, last class', responded: total, skipped: meta[s].skipped, waiting: meta[s].waiting,
 inSel: on('in') ? 'true' : 'false', outSel: on('out') ? 'true' : 'false', inBg: on('in') ? '#FFFFFF' : 'transparent', outBg: on('out') ? '#FFFFFF' : 'transparent',
 showIn: () => this.setState({ stage: 'in' }), showOut: () => this.setState({ stage: 'out' }) };
 }

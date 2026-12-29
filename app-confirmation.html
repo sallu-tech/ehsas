@@ -26,23 +26,23 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 <div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0F5E73; font-family: Nunito, 'Noto Naskh Arabic', system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; position: relative; overflow: hidden; text-align: center">
 <div style="position: absolute; width: 700px; height: 700px; border-radius: 50%; border: 80px solid rgba(255,255,255,0.05); left: -260px; top: -300px"></div>
 <div style="position: relative">
-<svg width="200" height="200" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#BDE7DF" stroke="#0E5A52" stroke-width="2"/><path d="M17 20v.01M31 20v.01" stroke="#0E5A52" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M17 31h14" stroke="#0E5A52" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+<svg width="200" height="200" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="{{f.fill}}" stroke="{{f.ink}}" stroke-width="2"/><path d="{{f.eyes}}" stroke="{{f.ink}}" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="{{f.lines}}" stroke="{{f.ink}}" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
 <span style="position: absolute; right: -6px; bottom: 6px; width: 64px; height: 64px; border-radius: 50%; background: #F4A261; border: 6px solid #0F5E73; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17262E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<h1 style="margin: 0; font-size: 64px; font-weight: 900">Thanks, Sara!</h1>
+<h1 style="margin: 0; font-size: 64px; font-weight: 900">Thanks, {{first}}!</h1>
 <p style="margin: 0; font-size: 28px; font-weight: 600; color: #D7EBEF">Your feeling has been saved.</p>
 </div>
 <div style="display: flex; gap: 12px; font-size: 20px; font-weight: 800">
-<span style="background: rgba(255,255,255,0.12); padding: 10px 18px; border-radius: 999px">Check-in</span>
-<span style="background: rgba(255,255,255,0.12); padding: 10px 18px; border-radius: 999px">Okay (ٹھیک ہوں)</span>
-<span style="background: rgba(255,255,255,0.12); padding: 10px 18px; border-radius: 999px">9:02 AM</span>
+<span style="background: rgba(255,255,255,0.12); padding: 10px 18px; border-radius: 999px">{{stageText}}</span>
+<span style="background: rgba(255,255,255,0.12); padding: 10px 18px; border-radius: 999px">{{f.label}}</span>
+<span style="background: rgba(255,255,255,0.12); padding: 10px 18px; border-radius: 999px">{{time}}</span>
 </div>
 <div style="display: flex; gap: 18px; align-items: center; margin-top: 10px">
 <a href="app-emotion.html" style="height: 72px; padding: 0 36px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.5); color: #FFFFFF; text-decoration: none; font-size: 22px; font-weight: 800; display: flex; align-items: center">Change my answer</a>
 <a href="app-student-list.html" style="height: 72px; padding: 0 64px; border-radius: 999px; background: #FFFFFF; color: #0F5E73; text-decoration: none; font-size: 24px; font-weight: 900; display: flex; align-items: center">Done</a>
 </div>
-<p style="margin: 0; font-size: 18px; color: #D7EBEF">Going back to the class list in 5 seconds so the next student can check in.</p>
+<p style="margin: 0; font-size: 18px; color: #D7EBEF">Going back to the class list in 5 seconds so the next student can take a turn.</p>
 </div>
 </template>
 <div id="stage"><div id="screen-root"></div></div>
@@ -51,7 +51,15 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 <script>
 (function () {
 class Component extends DCLogic {
-renderVals() { return {}; }
+renderVals() {
+const mem = (() => { try { return JSON.parse(sessionStorage.getItem('ehsas-demo') || '{}') || {}; } catch (e) { return {}; } })();
+const who = mem.who || { name: 'Sara Malik', no: '019', same: false };
+const save = (x) => { try { sessionStorage.setItem('ehsas-demo', JSON.stringify({ ...mem, ...x })); } catch (e) {} };
+const first = who.name.split(' ')[0]; const initials = who.name.split(' ').map((w) => w[0]).join('');
+const base = [{"id": "happy", "label": "Happy (خوش)", "fill": "#FFE08A", "ink": "#6B4500", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M15 28Q24 38 33 28"}, {"id": "okay", "label": "Okay (ٹھیک ہوں)", "fill": "#BDE7DF", "ink": "#0E5A52", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M17 31h14"}, {"id": "sad", "label": "Sad (اداس)", "fill": "#C9DBF5", "ink": "#1E3F73", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M16 34Q24 27 32 34M13 15L20 13M35 15L28 13"}, {"id": "angry", "label": "Angry (ناراض)", "fill": "#FFC9B3", "ink": "#8A2B0D", "eyes": "M17 21v.01M31 21v.01", "eyeW": 4.5, "lines": "M13 14L21 18M35 14L27 18M17 34Q24 29 31 34"}, {"id": "anxious", "label": "Anxious (پریشان)", "fill": "#DCCDF5", "ink": "#4A2A80", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M14 15Q17 12 21 14M27 14Q31 12 34 15M15 33Q18 30 21 33Q24 36 27 33Q30 30 33 33"}, {"id": "lonely", "label": "Lonely (تنہا)", "fill": "#DDE8B8", "ink": "#3F4D12", "eyes": "M17 24v.01M31 24v.01", "eyeW": 4.5, "lines": "M14 18Q17 16 20 18M28 18Q31 16 34 18M20 34Q24 31.5 28 34"}];
+const out = mem.stage === 'out';
+return { first, f: base.find((e) => e.id === mem.emo) || base[1], stageText: out ? 'Check-out' : 'Check-in', time: out ? '1:41 PM' : '8:02 AM' };
+}
 }
 window.mountPrototype(Component);
 })();

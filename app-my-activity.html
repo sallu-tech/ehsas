@@ -30,7 +30,7 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 </a>
 <div style="flex: 1">
 <h1 style="margin: 0; font-size: 36px; font-weight: 900">My recent check-ins</h1>
-<p style="margin: 0; font-size: 18px; color: #4F616B; font-weight: 600">Sara Malik · Grade 8 – Blue · last 5 school days</p>
+<p style="margin: 0; font-size: 18px; color: #4F616B; font-weight: 600">{{name}}{{numberText}} · Grade 8 – Blue · last 5 school days</p>
 </div>
 <a href="app-student-list.html" style="height: 56px; padding: 0 24px; border-radius: 16px; background: #0F5E73; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 800; display: flex; align-items: center">I’m done</a>
 </header>
@@ -52,7 +52,7 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 </div>
 </template>
 </div>
-<p style="margin: 0; font-size: 17px; color: #4F616B; text-align: center">Your teacher turned this page on. Only you can see it here.</p>
+<p style="margin: 0; font-size: 17px; color: #4F616B; text-align: center">You check in once and check out once each school day. Only you can see this page here.</p>
 </div>
 </template>
 <div id="stage"><div id="screen-root"></div></div>
@@ -62,6 +62,10 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 (function () {
 class Component extends DCLogic {
 renderVals() {
+const mem = (() => { try { return JSON.parse(sessionStorage.getItem('ehsas-demo') || '{}') || {}; } catch (e) { return {}; } })();
+const who = mem.who || { name: 'Sara Malik', no: '019', same: false };
+const save = (x) => { try { sessionStorage.setItem('ehsas-demo', JSON.stringify({ ...mem, ...x })); } catch (e) {} };
+const first = who.name.split(' ')[0]; const initials = who.name.split(' ').map((w) => w[0]).join('');
 const E = {"happy": {"label": "Happy (خوش)", "fill": "#FFE08A", "ink": "#6B4500", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M15 28Q24 38 33 28"}, "okay": {"label": "Okay (ٹھیک ہوں)", "fill": "#BDE7DF", "ink": "#0E5A52", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M17 31h14"}, "sad": {"label": "Sad (اداس)", "fill": "#C9DBF5", "ink": "#1E3F73", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M16 34Q24 27 32 34M13 15L20 13M35 15L28 13"}, "angry": {"label": "Angry (ناراض)", "fill": "#FFC9B3", "ink": "#8A2B0D", "eyes": "M17 21v.01M31 21v.01", "eyeW": 4.5, "lines": "M13 14L21 18M35 14L27 18M17 34Q24 29 31 34"}, "anxious": {"label": "Anxious (پریشان)", "fill": "#DCCDF5", "ink": "#4A2A80", "eyes": "M17 20v.01M31 20v.01", "eyeW": 4.5, "lines": "M14 15Q17 12 21 14M27 14Q31 12 34 15M15 33Q18 30 21 33Q24 36 27 33Q30 30 33 33"}, "lonely": {"label": "Lonely (تنہا)", "fill": "#DDE8B8", "ink": "#3F4D12", "eyes": "M17 24v.01M31 24v.01", "eyeW": 4.5, "lines": "M14 18Q17 16 20 18M28 18Q31 16 34 18M20 34Q24 31.5 28 34"}, "skip": {"label": "Skipped", "fill": "#EEF2F3", "ink": "#8A9AA2", "eyes": "M24 24", "eyeW": 0, "lines": "M17 24h14"}};
 const rows = [
 ['Today, Fri 18 Dec','Morning','okay','skip'],
@@ -71,7 +75,7 @@ const rows = [
 ['Mon 14 Dec','Full day','sad','happy']
 ].map((r) => ({ day: r[0], lesson: r[1], b: E[r[2]], a: E[r[3]] }));
 rows[0].a = { ...E.skip, label: 'Not yet' };
-return { rows };
+return { rows, name: who.name, numberText: who.same ? ' · No. ' + who.no : '' };
 }
 }
 window.mountPrototype(Component);

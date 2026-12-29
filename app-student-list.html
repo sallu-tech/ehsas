@@ -31,12 +31,12 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 </a>
 <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
 <h1 style="margin: 0; font-size: 36px; font-weight: 900">Find your name</h1>
-<p style="margin: 0; font-size: 18px; color: #4F616B; font-weight: 600">Grade 8 – Blue · Science · Period 3 · 24 students</p>
+<p style="margin: 0; font-size: 18px; color: #4F616B; font-weight: 600">Grade 8 – Blue · 24 students</p>
 </div>
 <label style="display: flex; align-items: center; gap: 12px; width: 380px; height: 60px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #DDE5E8; border-radius: 18px; padding: 0 18px">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F616B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
 <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search your name</span>
-<input value="{{query}}" onChange="{{onQuery}}" placeholder="Type your name" style="border: 0; outline: none; font: inherit; font-size: 20px; flex: 1; background: transparent; color: #17262E">
+<input value="{{query}}" onChange="{{onQuery}}" placeholder="Type your name or number" style="border: 0; outline: none; font: inherit; font-size: 20px; flex: 1; background: transparent; color: #17262E">
 </label>
 <a href="app-teacher-access.html" aria-label="Teacher access" style="width: 56px; height: 56px; flex: none; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE5E8; display: flex; align-items: center; justify-content: center">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4F616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -44,9 +44,9 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 </header>
 <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; align-content: start; flex: 1">
 <template data-for="{{students}}" data-as="s">
-<a class="stu" href="app-confirm-pin.html" style="height: 118px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #DDE5E8; border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #17262E">
+<a class="stu" href="app-confirm-pin.html" onClick="{{s.pick}}" style="height: 118px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #DDE5E8; border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #17262E">
 <span style="width: 52px; height: 52px; flex: none; border-radius: 50%; background: {{s.bg}}; color: {{s.fg}}; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">{{s.initials}}</span>
-<span style="font-size: 19px; font-weight: 800; line-height: 1.2">{{s.name}}</span>
+<span style="font-size: 19px; font-weight: 800; line-height: 1.2">{{s.name}}<template data-if="{{s.same}}"><span style="display: block; margin-top: 4px; font-size: 16px; font-weight: 800; color: #0F5E73">No. {{s.no}}</span></template></span>
 </a>
 </template>
 </div>
@@ -63,13 +63,13 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 class Component extends DCLogic {
 constructor(p) { super(p); this.state = { query: '' }; }
 renderVals() {
-const names = ['Ali Ahmed','Ayesha Khan','Bilal Hussain','Daniyal Shah','Eman Qureshi','Fatima Noor','Hamza Iqbal','Hira Javed','Ibrahim Siddiqui','Iqra Butt','Kashif Mirza','Laiba Aslam','Maham Tariq','Mustafa Riaz','Noor Fatima','Omar Farooq','Rida Saleem','Saad Anwar','Sara Malik','Taha Rehman','Umaima Zafar','Usman Ghani','Zainab Akhtar','Zoya Haider'];
+const roll = ['Ali Ahmed','Ayesha Khan','Bilal Hussain','Daniyal Shah','Eman Qureshi','Fatima Noor','Hamza Iqbal','Hira Javed','Ibrahim Siddiqui','Iqra Butt','Kashif Mirza','Laiba Aslam','Maham Tariq','Ali Ahmed','Noor Fatima','Omar Farooq','Rida Saleem','Saad Anwar','Sara Malik','Taha Rehman','Umaima Zafar','Usman Ghani','Zainab Akhtar','Zoya Haider'];
+const all = roll.map((name, i) => ({ name, no: String(i + 1).padStart(3, '0'), same: roll.filter((n) => n === name).length > 1 }));
+all.sort((a, b) => a.name.localeCompare(b.name) || a.no.localeCompare(b.no));
 const tints = [['#E3F0F2','#0B4A5B'],['#FDEBDC','#8A3D0E'],['#E8E3F7','#46307A'],['#E1ECFA','#1E3F73']];
 const q = this.state.query.trim().toLowerCase();
-const students = names.filter((n) => !q || n.toLowerCase().includes(q)).map((n, i) => {
-const t = tints[names.indexOf(n) % 4];
-return { name: n, initials: n.split(' ').map((w) => w[0]).join(''), bg: t[0], fg: t[1] };
-});
+const pick = (who) => () => { try { const mem = JSON.parse(sessionStorage.getItem('ehsas-demo') || '{}') || {}; sessionStorage.setItem('ehsas-demo', JSON.stringify({ ...mem, who, stage: 'in', emo: null })); } catch (e) {} };
+const students = all.map((x, i) => ({ ...x, bg: tints[i % 4][0], fg: tints[i % 4][1], initials: x.name.split(' ').map((w) => w[0]).join(''), pick: pick(x) })).filter((x) => !q || x.name.toLowerCase().includes(q) || x.no.includes(q));
 return { query: this.state.query, onQuery: (e) => this.setState({ query: e.target.value }), students, empty: students.length === 0 };
 }
 }

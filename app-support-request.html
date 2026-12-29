@@ -29,8 +29,8 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8A3D0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h1 style="margin: 0; font-size: 46px; font-weight: 900; line-height: 1.1">Would you like to talk to someone, Sara?</h1>
-<p style="margin: 0; font-size: 22px; color: #4F616B; font-weight: 600; line-height: 1.45">We’ll send a private message to the school counsellor. They will find a quiet time to talk with you. You don’t have to say why.</p>
+<h1 style="margin: 0; font-size: 46px; font-weight: 900; line-height: 1.1">Would you like to talk to someone, {{first}}?</h1>
+<p style="margin: 0; font-size: 22px; color: #4F616B; font-weight: 600; line-height: 1.45">We’ll send a private message to your class teachers, with your name, student number and class. One of them will find a quiet time to talk with you. You don’t have to say why.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 18px; font-weight: 800">When would you like to talk? (optional)</span>
@@ -59,8 +59,12 @@ If you feel unsafe or need help right now, please tell your teacher or another a
 class Component extends DCLogic {
 constructor(p) { super(p); this.state = { when: null }; }
 renderVals() {
+const mem = (() => { try { return JSON.parse(sessionStorage.getItem('ehsas-demo') || '{}') || {}; } catch (e) { return {}; } })();
+const who = mem.who || { name: 'Sara Malik', no: '019', same: false };
+const save = (x) => { try { sessionStorage.setItem('ehsas-demo', JSON.stringify({ ...mem, ...x })); } catch (e) {} };
+const first = who.name.split(' ')[0]; const initials = who.name.split(' ').map((w) => w[0]).join('');
 const whens = ['Today', 'Tomorrow', 'Any time this week'].map((l) => { const on = this.state.when === l; return { label: l, checked: on ? 'true' : 'false', border: on ? '#0F5E73' : '#DDE5E8', bg: on ? '#E3F0F2' : '#FFFFFF', pick: () => this.setState({ when: on ? null : l }) }; });
-return { whens };
+return { whens, first };
 }
 }
 window.mountPrototype(Component);

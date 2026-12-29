@@ -45,19 +45,20 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 <header style="display: flex; align-items: center; gap: 16px">
 <div style="flex: 1">
 <h1 style="margin: 0; font-size: 34px; font-weight: 900">Classroom setup</h1>
-<p style="margin: 0; font-size: 18px; color: #4F616B; font-weight: 600">Signed in as Ms. Hina Raza · this tablet</p>
+<p style="margin: 0; font-size: 18px; color: #4F616B; font-weight: 600">Signed in as Ms. Rida Khan · check-ins taken now are recorded under your name</p>
 </div>
 <a href="app-welcome.html" style="height: 56px; padding: 0 22px; border-radius: 16px; border: 2px solid #DDE5E8; background: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 800; display: flex; align-items: center">Lock &amp; exit</a>
 </header>
 <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
 <section style="background: #FFFFFF; border: 1px solid #DDE5E8; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0 0 4px; font-size: 22px; font-weight: 900">Active class for this lesson</h2>
+<h2 style="margin: 0 0 4px; font-size: 22px; font-weight: 900">Class on this tablet</h2>
 <template data-for="{{classes}}" data-as="c">
 <button type="button" role="radio" aria-checked="{{c.checked}}" onClick="{{c.pick}}" style="display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 18px; border-radius: 16px; border: 2px solid {{c.border}}; background: {{c.bg}}; font: inherit; cursor: pointer; color: #17262E">
 <span style="width: 24px; height: 24px; flex: none; border-radius: 50%; border: 3px solid #0F5E73; box-sizing: border-box; background: {{c.dot}}"></span>
 <span style="flex: 1"><span style="display: block; font-size: 20px; font-weight: 800">{{c.name}}</span><span style="font-size: 15px; color: #4F616B; font-weight: 600">{{c.meta}}</span></span>
 </button>
 </template>
+<p style="margin: 8px 0 0; font-size: 16px; color: #4F616B; font-weight: 600; line-height: 1.45">You only see classes you are assigned to. Any teacher of the class can take the morning check-in or the end-of-day check-out, and all of them see both.</p>
 </section>
 <section style="background: #FFFFFF; border: 1px solid #DDE5E8; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0 0 8px; font-size: 22px; font-weight: 900">Check-in settings</h2>
@@ -82,7 +83,7 @@ html,body{height:100%;margin:0;background:#0c1a20;overflow:hidden}
 class Component extends DCLogic {
 constructor(p) { super(p); this.state = { unlocked: false, pin: '', active: 0, t: [true, false, true] }; }
 renderVals() {
-const list = [['Grade 8 – Blue','Science · Period 3 · 24 students'],['Grade 8 – Green','Science · Period 4 · 22 students'],['Grade 7 – Red','Science · Period 1 · 26 students'],['Grade 9 – Yellow','Physics · Period 6 · 24 students']];
+const list = [['Grade 8 – Blue','24 students · shared by 3 teachers'],['Grade 7 – Red','26 students · shared by 2 teachers']];
 const classes = list.map((c, i) => { const on = this.state.active === i; return { name: c[0], meta: c[1], checked: on ? 'true' : 'false', border: on ? '#0F5E73' : '#DDE5E8', bg: on ? '#E3F0F2' : '#FFFFFF', dot: on ? '#0F5E73' : '#FFFFFF', pick: () => this.setState({ active: i }) }; });
 const defs = [['Ask students for their PIN','Stops someone checking in as another student'],['Students can see “My activity”','Shows each student their own recent check-ins'],['Return to class list after saving','Goes back after 5 seconds for the next student']];
 const toggles = defs.map((d, i) => { const on = this.state.t[i]; return { label: d[0], help: d[1], checked: on ? 'true' : 'false', track: on ? '#0F5E73' : '#B7C4C9', knob: on ? '32px' : '4px', flip: () => { const t = this.state.t.slice(); t[i] = !t[i]; this.setState({ t }); } }; });
