@@ -37,7 +37,7 @@ Not you? Switch
 </a>
 </header>
 <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px">
-<a class="big" href="app-emotion.html" onClick="{{goIn}}" style="background: #0F5E73; color: #FFFFFF; border-radius: 32px; padding: 44px; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; transition: transform .15s">
+<a class="big" href="app-emotion.html" onClick="{{goIn}}" aria-disabled="{{inOff}}" style="opacity: {{inFade}}; background: #0F5E73; color: #FFFFFF; border-radius: 32px; padding: 44px; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; transition: transform .15s">
 <div style="width: 104px; height: 104px; border-radius: 28px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center">
 <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h7v18"/><path d="M14 3l5 2v16"/><path d="M11 12h.01"/></svg>
 </div>
@@ -47,7 +47,7 @@ Not you? Switch
 <p style="margin: 0; font-size: 24px; font-weight: 600; color: #D7EBEF">First class of the day</p>
 </div>
 </a>
-<a class="big" href="app-emotion.html" onClick="{{goOut}}" style="background: #FFFFFF; color: #17262E; border: 2px solid #DDE5E8; border-radius: 32px; padding: 44px; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; transition: transform .15s">
+<a class="big" href="app-emotion.html" onClick="{{goOut}}" aria-disabled="{{outOff}}" style="opacity: {{outFade}}; background: #FFFFFF; color: #17262E; border: 2px solid #DDE5E8; border-radius: 32px; padding: 44px; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; transition: transform .15s">
 <div style="width: 104px; height: 104px; border-radius: 28px; background: #FDEBDC; display: flex; align-items: center; justify-content: center">
 <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#8A3D0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h7v18"/><path d="M17 9l4 3-4 3M21 12h-6"/></svg>
 </div>
@@ -78,8 +78,8 @@ const who = mem.who || { name: 'Sara Malik', no: '019', same: false };
 const save = (x) => { try { sessionStorage.setItem('ehsas-demo', JSON.stringify({ ...mem, ...x })); } catch (e) {} };
 const first = who.name.split(' ')[0]; const initials = who.name.split(' ').map((w) => w[0]).join('');
 const done = (mem.done || {})[who.no] || {};
-return { first, initials, numberText: who.same ? ' · No. ' + who.no : '', goIn: () => save({ stage: 'in' }), goOut: () => save({ stage: 'out' }),
-inBadge: done.in ? 'Done today ✓ Tap to change' : 'Not done yet', outBadge: done.out ? 'Done today ✓ Tap to change' : 'Once, before you go home' };
+return { first, initials, numberText: who.same ? ' · No. ' + who.no : '', goIn: (e) => done.in ? e.preventDefault() : save({ stage: 'in' }), goOut: (e) => done.out ? e.preventDefault() : save({ stage: 'out' }), inOff: done.in ? 'true' : 'false', outOff: done.out ? 'true' : 'false', inFade: done.in ? 0.6 : 1, outFade: done.out ? 0.6 : 1,
+inBadge: done.in ? 'Done today ✓' : 'Not done yet', outBadge: done.out ? 'Done today ✓' : 'Once, before you go home' };
 }
 }
 window.mountPrototype(Component);
