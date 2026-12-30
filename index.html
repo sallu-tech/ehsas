@@ -10,7 +10,8 @@
 body{margin:0;min-height:100vh;background:#F4F7F7;font-family:Inter,system-ui,sans-serif;color:#17262E;display:flex;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box}
 main{width:100%;max-width:920px;display:flex;flex-direction:column;gap:28px}
 .brand{display:flex;align-items:center;gap:14px}
-.brand span{font-family:Nunito,sans-serif;font-size:40px;font-weight:900;color:#0F5E73}
+.tag{font-size:16px;font-weight:600;line-height:1.3}
+.brand span{display:block;line-height:1.05;font-family:Nunito,sans-serif;font-size:40px;font-weight:900;color:#0F5E73}
 h1{margin:0;font-family:Nunito,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.15}
 p{margin:0;color:#4F616B;font-size:17px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
@@ -25,7 +26,7 @@ a.card.primary p{color:#D7EBEF}
 </head>
 <body>
 <main>
-<div class="brand"><img src="assets/icon.svg" width="52" height="52" alt=""><span>Ehsas</span></div>
+<div class="brand"><img src="assets/icon.svg" width="52" height="52" alt=""><div><span>Ehsas</span><p class="tag">Every feeling matters</p></div></div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <h1>Clickable prototype</h1>
 <p>Students share how they feel when they arrive and when they leave. Teachers see each student’s answers and the mood of the class.</p>
